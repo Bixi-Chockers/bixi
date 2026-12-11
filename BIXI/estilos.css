@@ -104,9 +104,46 @@ a { color: inherit; }
   transition: transform .2s, box-shadow .2s;
 }
 .tarjeta:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(248,0,122,.16); }
-.tarjeta-foto { position: relative; aspect-ratio: 1; background: var(--naranja-claro); }
-.tarjeta-foto img { width: 100%; height: 100%; object-fit: cover; }
+.tarjeta-foto {
+  position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 0; border: 0;
+  background: var(--naranja-claro); cursor: zoom-in; overflow: hidden;
+}
+.tarjeta-foto img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
 .tarjeta-foto svg { width: 100%; height: 100%; }
+.tarjeta-foto:hover img { transform: scale(1.05); }
+.ver-grande {
+  position: absolute; right: 10px; bottom: 10px;
+  background: rgba(255,255,255,.92); color: var(--rosa);
+  font: 700 12px var(--sans); padding: 5px 12px; border-radius: 99px;
+}
+.tarjeta-foto:focus-visible, .link-nombre:focus-visible { outline: 3px solid var(--naranja); outline-offset: 2px; }
+.link-nombre { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.link-nombre:hover { color: var(--rosa); }
+
+/* ---------- Vista grande del producto ---------- */
+.velo.velo-detalle { z-index: 50; }
+.sin-scroll { overflow: hidden; }
+.detalle {
+  position: fixed; z-index: 55; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: min(880px, calc(100% - 32px)); max-height: calc(100% - 32px); overflow: hidden;
+  background: var(--crema); border-radius: var(--radio);
+  display: grid; grid-template-columns: 1.1fr 1fr;
+  box-shadow: 0 24px 60px rgba(43,10,27,.35);
+}
+.detalle[hidden] { display: none; }
+.detalle-foto { background: var(--blanco); height: min(560px, calc(100vh - 64px)); display: grid; place-items: center; }
+.detalle-foto img { width: 100%; height: 100%; object-fit: contain; }
+.detalle-foto svg { width: 80%; height: 80%; }
+.detalle-info { padding: 32px 28px; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; min-height: 0; }
+.detalle-nombre { font-family: var(--serif); font-size: clamp(24px, 3.5vw, 32px); font-weight: 600; line-height: 1.15; }
+.detalle-precio { font-size: 26px; font-weight: 700; color: var(--rosa); }
+.detalle-desc { color: var(--gris); font-size: 16px; margin-bottom: 8px; white-space: pre-line; }
+.detalle-info .btn { margin-top: 4px; }
+.detalle .cerrar-detalle {
+  position: absolute; top: 10px; right: 12px; z-index: 1;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--rosa); color: var(--blanco); font-size: 28px; line-height: 1;
+}
 .etiqueta {
   position: absolute; top: 12px; left: 12px;
   background: var(--rosa); color: var(--blanco);
@@ -186,4 +223,9 @@ a { color: inherit; }
   .tarjeta-nombre { font-size: 16px; }
   .tarjeta-desc { display: none; }
   .tarjeta-acciones { flex-direction: column; }
+  .ver-grande { font-size: 11px; padding: 4px 9px; right: 6px; bottom: 6px; }
+  .detalle { grid-template-columns: 1fr; overflow-y: auto; }
+  .detalle-info { overflow: visible; }
+  .detalle-foto { height: auto; aspect-ratio: 1; }
+  .detalle-info { padding: 20px; }
 }

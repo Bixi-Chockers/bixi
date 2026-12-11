@@ -73,10 +73,13 @@ function pintarProductos() {
         : p.nuevo ? `<span class="etiqueta">Nuevo</span>` : "";
       return `
       <article class="tarjeta">
-        <div class="tarjeta-foto">${imagenDe(p)}${etiqueta}</div>
+        <button class="tarjeta-foto" data-ver="${p.id}" aria-label="Ver ${esc(p.nombre)} en grande">
+          ${imagenDe(p)}${etiqueta}
+          <span class="ver-grande">Ver más</span>
+        </button>
         <div class="tarjeta-info">
           <span class="tarjeta-cat">${esc(p.categoria)}</span>
-          <h3 class="tarjeta-nombre">${esc(p.nombre)}</h3>
+          <h3 class="tarjeta-nombre"><button class="link-nombre" data-ver="${p.id}">${esc(p.nombre)}</button></h3>
           <p class="tarjeta-desc">${esc(p.descripcion)}</p>
           <span class="tarjeta-precio">${precio(p.precio)}</span>
           <div class="tarjeta-acciones">
@@ -100,7 +103,48 @@ $("#filtros").addEventListener("click", (e) => {
 
 $("#grilla").addEventListener("click", (e) => {
   const id = e.target.closest("[data-agregar]")?.dataset.agregar;
-  if (id) agregar(Number(id));
+  if (id) return agregar(Number(id));
+  const ver = e.target.closest("[data-ver]")?.dataset.ver;
+  if (ver) abrirDetalle(Number(ver));
+});
+
+/* ---------- Vista grande del producto ---------- */
+let productoAbierto = null;
+
+function abrirDetalle(id) {
+  const p = buscar(id);
+  if (!p) return;
+  productoAbierto = p;
+  $("#detalleFoto").innerHTML = imagenDe(p);
+  $("#detalleCategoria").textContent = p.categoria;
+  $("#detalleNombre").textContent = p.nombre;
+  $("#detallePrecio").textContent = precio(p.precio);
+  $("#detalleDesc").textContent = p.descripcion || "";
+  const boton = $("#detalleAgregar");
+  boton.disabled = !p.stock;
+  boton.textContent = p.stock ? "Agregar al carrito" : "Sin stock";
+  const consulta = `¡Hola BIXI! Quería consultar por: ${p.nombre} (${precio(p.precio)})`;
+  $("#detalleConsultar").href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(consulta)}`;
+  $("#detalle").hidden = false;
+  $("#veloDetalle").classList.add("abierto");
+  document.body.classList.add("sin-scroll");
+  $("#cerrarDetalle").focus();
+}
+
+function cerrarDetalle() {
+  if ($("#detalle").hidden) return;
+  $("#detalle").hidden = true;
+  $("#veloDetalle").classList.remove("abierto");
+  document.body.classList.remove("sin-scroll");
+  productoAbierto = null;
+}
+
+$("#cerrarDetalle").addEventListener("click", cerrarDetalle);
+$("#veloDetalle").addEventListener("click", cerrarDetalle);
+$("#detalleAgregar").addEventListener("click", () => {
+  if (!productoAbierto) return;
+  agregar(productoAbierto.id);
+  cerrarDetalle();
 });
 
 /* ---------- Carrito (se guarda en el navegador) ---------- */
@@ -245,7 +289,11 @@ const cerrar = () => { $("#carrito").classList.remove("abierto"); $("#velo").cla
 $("#abrirCarrito").addEventListener("click", abrir);
 $("#cerrarCarrito").addEventListener("click", cerrar);
 $("#velo").addEventListener("click", cerrar);
-document.addEventListener("keydown", (e) => e.key === "Escape" && cerrar());
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  cerrarDetalle();
+  cerrar();
+});
 
 /* ---------- Aviso ---------- */
 let tAviso;

@@ -92,6 +92,21 @@
     </div>
   </aside>
 
+  <!-- Vista grande de un producto -->
+  <div class="velo velo-detalle" id="veloDetalle"></div>
+  <div class="detalle" id="detalle" role="dialog" aria-modal="true" aria-labelledby="detalleNombre" hidden>
+    <button class="cerrar cerrar-detalle" id="cerrarDetalle" aria-label="Cerrar">×</button>
+    <div class="detalle-foto" id="detalleFoto"></div>
+    <div class="detalle-info">
+      <span class="tarjeta-cat" id="detalleCategoria"></span>
+      <h3 class="detalle-nombre" id="detalleNombre"></h3>
+      <span class="detalle-precio" id="detallePrecio"></span>
+      <p class="detalle-desc" id="detalleDesc"></p>
+      <button class="btn btn-rosa btn-ancho" id="detalleAgregar">Agregar al carrito</button>
+      <a class="btn btn-borde btn-ancho" id="detalleConsultar" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+    </div>
+  </div>
+
   <div class="aviso" id="aviso"></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
