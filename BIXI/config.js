@@ -15,10 +15,12 @@ const CONFIG = {
   // Mientras sea false, "Finalizar compra" manda el pedido por WhatsApp.
   pagosOnline: false,
 
-  // Tu WhatsApp con código de país, sin + ni espacios (ej: 5491112345678)
-  whatsapp: "5490000000000",
+  // WhatsApp con código de país, sin + ni espacios (549 + característica + número).
+  // Los pedidos del carrito van al primero. En "Contacto" se muestran los dos.
+  whatsapp: "5493815830479",
+  whatsapp2: "5493814986090",
   // Tu usuario de Instagram, sin @
-  instagram: "bixi.accesorios",
+  instagram: "bixi.chockers",
   // Envío gratis desde este monto
   envioGratisDesde: 30000,
 };

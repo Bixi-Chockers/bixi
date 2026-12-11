@@ -258,8 +258,19 @@ function avisar(texto) {
 }
 
 /* ---------- Inicio ---------- */
+// Muestra un número de WhatsApp lindo: 5493815830479 -> 381 583-0479
+const numeroLindo = (n) => n.replace(/^549/, "").replace(/^(\d{3})(\d{3})(\d+)$/, "$1 $2-$3");
 $("#linkWhatsapp").href = `https://wa.me/${CONFIG.whatsapp}`;
+$("#linkWhatsapp").textContent = `WhatsApp ${numeroLindo(CONFIG.whatsapp)}`;
+if (CONFIG.whatsapp2) {
+  const otro = $("#linkWhatsapp").cloneNode();
+  otro.removeAttribute("id");
+  otro.href = `https://wa.me/${CONFIG.whatsapp2}`;
+  otro.textContent = `WhatsApp ${numeroLindo(CONFIG.whatsapp2)}`;
+  $("#linkWhatsapp").after(otro);
+}
 $("#linkInstagram").href = `https://instagram.com/${CONFIG.instagram}`;
+$("#linkInstagram").textContent = `Instagram @${CONFIG.instagram}`;
 $("#anio").textContent = new Date().getFullYear();
 configurarBotonesDeCompra();
 
